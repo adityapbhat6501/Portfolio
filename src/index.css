@@ -1,13 +1,160 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Tailwind imports */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------- */
+/* Import Retro Pixel Font */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ---------------------------- */
+/* Retro Beige-Black Theme Vars */
+:root {
+    --retro-bg: #f7f4e6;       /* Pale Beige */
+    --retro-border: #000000;   /* Black borders/shadows */
+    --retro-text: #000000;     /* Black text */
+    --retro-accent: #008080;   /* Dark cyan hover accent */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ---------------------------- */
+/* Body and Base */
+body {
+    font-family: 'VT323', monospace; /* For body text */
+    background-color: var(--retro-bg);
+    color: var(--retro-text);
+    font-size: 0.85rem;
+    padding-top: 3rem;
+}
+
+/* ---------------------------- */
+/* Headings & Name */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Press Start 2P', cursive;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+
+/* ---------------------------- */
+/* Boxes / Sections */
+.retro-box-bw {
+    border: 4px solid var(--retro-border);
+    box-shadow: 8px 8px 0px 0px var(--retro-border);
+    background-color: #eae4d0;
+    border-radius: 10px;
+    transition: all 0.2s ease-in-out;
+    padding: 1.5rem;
+    image-rendering: pixelated;
+}
+.retro-box-bw:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 6px 6px 0px 0px var(--retro-border);
+}
+
+/* ---------------------------- */
+/* Brick Buttons */
+.brick-button {
+    border: 3px solid var(--retro-border);
+    background-color: #222222;
+    color: #ffffff;
+    box-shadow: inset 0 0 5px 1px rgba(0,0,0,0.4);
+    transform: translate(0,0);
+    transition: all 0.15s ease-out;
+    border-radius: 25px;
+    text-transform: uppercase;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.65rem;
+    image-rendering: pixelated;
+}
+.brick-button:hover {
+    transform: translate(-2px,-2px);
+    box-shadow: 4px 4px 0 0 var(--retro-border), inset 0 0 5px 1px rgba(0,0,0,0.4);
+    background-color: #333333;
+    cursor: pointer;
+}
+
+/* ---------------------------- */
+/* Pixelated Hover for Project Boxes */
+.project-box {
+    border: 4px solid var(--retro-border);
+    background-color: #ffffff;
+    color: #000000;
+    padding: 1rem;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    border-radius: 5px;
+    transition: all 0.15s ease-out;
+    image-rendering: pixelated;
+}
+.project-box:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 0 var(--retro-border);
+    background-color: #f0f0f0;
+}
+
+/* ---------------------------- */
+/* Blinking Cursor */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+.blinking-cursor {
+    animation: blink 1s step-end infinite;
+    display: inline-block;
+}
+
+/* ---------------------------- */
+/* Contact Icons */
+.contact-icon {
+    transition: all 0.2s ease-in-out;
+    color: var(--retro-border);
+}
+.contact-icon:hover {
+    color: var(--retro-accent);
+    transform: scale(1.1);
+}
+
+/* ---------------------------- */
+/* CRT Overlay & Scanlines */
+@keyframes flicker {
+    0% { box-shadow: 0 0 10px rgba(255,255,255,0.1); opacity: 0.15; }
+    100% { box-shadow: 0 0 10px rgba(255,255,255,0.2); opacity: 0.18; }
+}
+#screen-overlay {
+    pointer-events: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 9999;
+    opacity: 0.15;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.2) 51%);
+    background-size: 100% 4px;
+    animation: flicker 0.15s infinite alternate;
+}
+
+/* ---------------------------- */
+/* Scrollbar (Retro Style) */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--retro-bg); }
+::-webkit-scrollbar-thumb { background: #333333; border: 1px solid #555555; }
+
+/* ---------------------------- */
+/* Smooth Section Fade-In Animation */
+@keyframes fadeSlideUp {
+    0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+    100% { opacity: 1; transform: translateY(0px); filter: blur(0px); }
+}
+
+.animate-in {
+    opacity: 0;
+    animation: fadeSlideUp 0.9s ease-out forwards;
+}
+
+.observe-animate {
+    opacity: 0;
 }
